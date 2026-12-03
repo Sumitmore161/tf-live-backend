@@ -10,7 +10,7 @@ public class TravelRequestDTO {
     public String name;
     public String email;
     public String phone;
-
+    
     public String fromCity;
     public String toCity;
 

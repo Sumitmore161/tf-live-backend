@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: tf-live-postgres
+    environment:
+      - POSTGRES_DB=travel_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d travel_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - tf-live-network
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tf-live-backend
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/travel_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - TICKETMASTER_API_KEY=${TICKETMASTER_API_KEY}
+      - CRICAPI_API_KEY=${CRICAPI_API_KEY}
+      - SPORTMONKS_API_KEY=${SPORTMONKS_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - CORS_ALLOWED_ORIGINS=https://sumit.duckdns.org
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - tf-live-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  pgdata:
+
+networks:
+  tf-live-network:
+    external: true
