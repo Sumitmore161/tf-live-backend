@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:18
@@ -16,8 +14,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
-    networks:
-      - tf-live-network
     restart: unless-stopped
 
   backend:
@@ -38,8 +34,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    networks:
-      - tf-live-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
@@ -52,5 +46,6 @@ volumes:
   pgdata:
 
 networks:
-  tf-live-network:
+  default:
+    name: tf-live-network
     external: true
