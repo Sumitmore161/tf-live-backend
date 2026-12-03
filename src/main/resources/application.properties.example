@@ -1,0 +1,66 @@
+# ===============================
+# Application
+# ===============================
+spring.application.name=travel
+spring.main.banner-mode=off
+
+# ===============================
+# Server
+# ===============================
+server.port=8080
+server.error.include-message=always
+server.error.include-stacktrace=always
+
+# ===============================
+# PostgreSQL Configuration
+# ===============================
+# Replace with your PostgreSQL connection details
+spring.datasource.url=jdbc:postgresql://localhost:5432/travel_db
+spring.datasource.username=postgres
+spring.datasource.password=your_password_here
+
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# ===============================
+# JPA / Hibernate
+# ===============================
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Disable prepared statement caching
+spring.jpa.properties.hibernate.jdbc.use_streams_for_lob=true
+
+# ===============================
+# Timezone
+# ===============================
+spring.jpa.properties.hibernate.jdbc.time_zone=UTC
+
+# ===============================
+# Hikari Connection Pool
+# ===============================
+spring.datasource.hikari.maximum-pool-size=2
+spring.datasource.hikari.minimum-idle=1
+spring.datasource.hikari.idle-timeout=30000
+spring.datasource.hikari.connection-timeout=20000
+spring.datasource.hikari.max-lifetime=600000
+
+# ===============================
+# External APIs (URLs)
+# ===============================
+ticketmaster.api.url=https://app.ticketmaster.com/discovery/v2/events.json
+cricapi.api.url=https://api.cricapi.com/v1/matches
+sportmonks.api.url=https://api.sportmonks.com/v3/football
+groq.api.url=https://api.groq.com/openai/v1/chat/completions
+
+# ===============================
+# External APIs (Keys from ENV)
+# ===============================
+# Set these as environment variables or replace with your keys
+ticketmaster.api.key=${TICKETMASTER_API_KEY}
+cricapi.api.key=${CRICAPI_API_KEY}
+sportmonks.api.key=${SPORTMONKS_API_KEY}
+groq.api.key=${GROQ_API_KEY}
+
+spring.profiles.active=dev
