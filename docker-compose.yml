@@ -6,7 +6,7 @@ services:
     container_name: tf-live-backend-local
     environment:
       - SPRING_PROFILES_ACTIVE=dev
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/travel_db
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://172.19.0.1:5432/travel_db
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=sumit
       - TICKETMASTER_API_KEY=${TICKETMASTER_API_KEY}
@@ -16,8 +16,6 @@ services:
       - CORS_ALLOWED_ORIGINS=http://localhost:3000,https://tf-live-ui.vercel.app
     ports:
       - "8080:8080"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
