@@ -1,5 +1,6 @@
 package com.travelathon.travel.controller;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import com.travelathon.travel.entity.TravelRequest;
@@ -19,7 +20,7 @@ public class TravelRequestController {
 
     @GetMapping("/requests")
     public List<TravelRequest> getRequestsByEmail(
-            @RequestParam String email
+            @AuthenticationPrincipal String email
     ) {
         return service.getRequestsByEmail(email);
     }

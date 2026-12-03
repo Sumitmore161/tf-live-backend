@@ -1,8 +1,17 @@
 package com.travelathon.travel.controller;
 
 import com.travelathon.travel.dto.*;
+import com.travelathon.travel.entity.RevokedToken;
+import com.travelathon.travel.repository.RevokedTokenRepository;
 import com.travelathon.travel.service.AuthService;
+import com.travelathon.travel.util.JwtUtil;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -10,9 +19,15 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService service;
+    private final RevokedTokenRepository revokedTokenRepository;
+    private final JwtUtil jwtUtil;
 
-    public AuthController(AuthService service) {
+    public AuthController(AuthService service,
+                          RevokedTokenRepository revokedTokenRepository,
+                          JwtUtil jwtUtil) {
         this.service = service;
+        this.revokedTokenRepository = revokedTokenRepository;
+        this.jwtUtil = jwtUtil;
     }
 
     @PostMapping("/signup")
@@ -27,5 +42,31 @@ public class AuthController {
 
         String token = service.login(req.email, req.password);
         return new AuthResponse(token);
+    }
+
+    @PostMapping("/logout")
+    public String logout(HttpServletRequest request,
+                         @AuthenticationPrincipal String email) {
+
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            String jti = jwtUtil.extractId(token);
+            Date expiration = jwtUtil.extractExpiration(token);
+
+            RevokedToken revokedToken = new RevokedToken();
+            revokedToken.setJti(jti);
+            revokedToken.setEmail(email);
+            revokedToken.setRevokedAt(LocalDateTime.now());
+            revokedToken.setExpiresAt(
+                    expiration.toInstant()
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDateTime()
+            );
+
+            revokedTokenRepository.save(revokedToken);
+        }
+
+        return "Logout successful";
     }
 }

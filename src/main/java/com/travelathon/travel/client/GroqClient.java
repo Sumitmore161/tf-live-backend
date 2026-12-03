@@ -27,7 +27,7 @@ public class GroqClient {
         public String generateItinerary(String prompt) {
 
                 Map<String, Object> body = new HashMap<>();
-                body.put("model", "llama-3.1-8b-instant");
+                body.put("model", "openai/gpt-oss-120b");
 
                 body.put("messages", List.of(
     Map.of(

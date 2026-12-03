@@ -1,10 +1,10 @@
 HELP.md
 
+# Maven
+target/
 .mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
 
-### STS ###
+# Spring Tools Suite
 .apt_generated
 .classpath
 .factorypath
@@ -13,24 +13,26 @@ HELP.md
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
+# IntelliJ IDEA
+.idea/
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-target/
 
-### VS Code ###
+# Build
+build/
+
+# VS Code
 .vscode/
 
+# Environment variables
 .env
+.env.*
+!.env.example
