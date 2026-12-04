@@ -12,9 +12,19 @@ public class GroqJsonExtractor {
     public static JsonNode extract(String rawGroqResponse) throws Exception {
 
         JsonNode root = mapper.readTree(rawGroqResponse);
+        JsonNode choices = root.path("choices");
+        if (!choices.isArray() || choices.isEmpty()) {
+            throw new IllegalStateException("Groq response did not contain a completion choice");
+        }
 
-        String content = root.path("choices")
-                .get(0)
+        JsonNode choice = choices.get(0);
+        if ("length".equals(choice.path("finish_reason").asText())) {
+            throw new IllegalStateException(
+                    "Groq response was truncated because it reached the completion token limit"
+            );
+        }
+
+        String content = choice
                 .path("message")
                 .path("content")
                 .asText()

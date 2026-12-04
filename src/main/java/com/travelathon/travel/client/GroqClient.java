@@ -12,6 +12,8 @@ import java.util.Map;
 @Component
 public class GroqClient {
 
+        private static final int MAX_COMPLETION_TOKENS = 8192;
+
         private final RestTemplate restTemplate;
 
         @Value("${groq.api.key}")
@@ -28,6 +30,7 @@ public class GroqClient {
 
                 Map<String, Object> body = new HashMap<>();
                 body.put("model", "openai/gpt-oss-120b");
+                body.put("max_completion_tokens", MAX_COMPLETION_TOKENS);
 
                 body.put("messages", List.of(
     Map.of(

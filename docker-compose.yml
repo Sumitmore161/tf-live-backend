@@ -6,7 +6,7 @@ services:
     container_name: tf-live-backend-local
     environment:
       - SPRING_PROFILES_ACTIVE=dev
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://172.19.0.1:5432/travel_db
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://172.18.0.1:5432/travel_db
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=sumit
       - TICKETMASTER_API_KEY=${TICKETMASTER_API_KEY}
