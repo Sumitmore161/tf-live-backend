@@ -18,12 +18,14 @@ public class EventSyncService {
     private final TicketmasterClient client;
     private final EventRepository repository;
     private final ObjectMapper mapper;
+    private final ImagePoolService imagePoolService;
 
-    public EventSyncService(TicketmasterClient client, EventRepository repository, EventPackageService eventPackageService,ObjectMapper mapper) {
+    public EventSyncService(TicketmasterClient client, EventRepository repository, EventPackageService eventPackageService, ObjectMapper mapper, ImagePoolService imagePoolService) {
         this.client = client;
         this.repository = repository;
         this.eventPackageService = eventPackageService;
         this.mapper = mapper;
+        this.imagePoolService = imagePoolService;
     }
 
     public int syncTicketmasterEvents() throws Exception {
@@ -96,6 +98,9 @@ public class EventSyncService {
         event.setEndDate(event.getStartDate());
 
         event.setCurrentPrice(new BigDecimal("9999"));
+
+            // Assign random image based on category
+            event.setImageUrl(imagePoolService.getRandomImageUrl(event.getCategory()));
 
             repository.save(event);
             count++;

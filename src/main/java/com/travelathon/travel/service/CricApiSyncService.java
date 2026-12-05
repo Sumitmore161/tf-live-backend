@@ -18,12 +18,14 @@ public class CricApiSyncService {
     private final CricApiClient client;
     private final EventRepository repository;
     private final ObjectMapper mapper ;
+    private final ImagePoolService imagePoolService;
 
-    public CricApiSyncService(CricApiClient client, EventRepository repository, EventPackageService eventPackageService, ObjectMapper mapper) {
+    public CricApiSyncService(CricApiClient client, EventRepository repository, EventPackageService eventPackageService, ObjectMapper mapper, ImagePoolService imagePoolService) {
         this.client = client;
         this.repository = repository;
         this.eventPackageService = eventPackageService;
         this.mapper = mapper;
+        this.imagePoolService = imagePoolService;
     }
 
     public int syncCricketMatches() throws Exception {
@@ -77,6 +79,9 @@ public class CricApiSyncService {
 
             // Cricket tickets vary
             event.setCurrentPrice(BigDecimal.ZERO);
+
+            // Assign random image based on category
+            event.setImageUrl(imagePoolService.getRandomImageUrl(event.getCategory()));
 
             repository.save(event);
             count++;

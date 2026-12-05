@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/user")
@@ -44,5 +45,10 @@ public class BookingController {
 
         BigDecimal estimatedPrice = pricingService.estimate(pricingDto).estimatedPrice;
         return service.createBooking(dto, estimatedPrice);
+    }
+
+    @DeleteMapping("/bookings/{bookingId}")
+    public String cancelBooking(@PathVariable UUID bookingId) {
+        return service.cancelBooking(bookingId);
     }
 }

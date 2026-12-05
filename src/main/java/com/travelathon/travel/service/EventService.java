@@ -15,9 +15,11 @@ import java.util.List;
 public class EventService {
 
     private final EventRepository eventRepository;
+    private final ImagePoolService imagePoolService;
 
-    public EventService(EventRepository eventRepository) {
+    public EventService(EventRepository eventRepository, ImagePoolService imagePoolService) {
         this.eventRepository = eventRepository;
+        this.imagePoolService = imagePoolService;
     }
 
     public List<Event> filterEvents(
@@ -41,5 +43,26 @@ public class EventService {
         spec = spec.and(EventSpecification.priceLessThan(maxPrice));
 
         return eventRepository.findAll(spec);
+    }
+
+    /**
+     * Updates all existing events that don't have an image URL
+     * Assigns a random image based on the event's category
+     * @return number of events updated
+     */
+    public int updateEventsWithoutImages() {
+        List<Event> eventsWithoutImages = eventRepository.findEventsWithoutImageUrl();
+        int updated = 0;
+
+        for (Event event : eventsWithoutImages) {
+            String imageUrl = imagePoolService.getRandomImageUrl(event.getCategory());
+            if (imageUrl != null) {
+                event.setImageUrl(imageUrl);
+                eventRepository.save(event);
+                updated++;
+            }
+        }
+
+        return updated;
     }
 }

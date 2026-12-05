@@ -21,12 +21,14 @@ public class OpenF1SyncService {
     private final OpenF1Client client;
     private final EventRepository repository;
     private final ObjectMapper mapper ;
+    private final ImagePoolService imagePoolService;
 
-    public OpenF1SyncService(OpenF1Client client, EventRepository repository, EventPackageService eventPackageService,ObjectMapper mapper) {
+    public OpenF1SyncService(OpenF1Client client, EventRepository repository, EventPackageService eventPackageService, ObjectMapper mapper, ImagePoolService imagePoolService) {
         this.client = client;
         this.repository = repository;
         this.eventPackageService = eventPackageService;
         this.mapper = mapper;
+        this.imagePoolService = imagePoolService;
     }
 
     public int syncRacingEvents() throws Exception {
@@ -84,6 +86,10 @@ public class OpenF1SyncService {
 
             event.setCurrentPrice(BigDecimal.ZERO);
             // racing tickets vary
+
+            // Assign random image based on category
+            event.setImageUrl(imagePoolService.getRandomImageUrl(event.getCategory()));
+
             repository.save(event);
             count++;
         }

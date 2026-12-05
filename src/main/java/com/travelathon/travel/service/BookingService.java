@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class BookingService {
@@ -44,5 +45,13 @@ public class BookingService {
         booking.setEvent(event);
 
         return repository.save(booking);
+    }
+
+    public String cancelBooking(UUID bookingId) {
+        if (!repository.existsById(bookingId)) {
+            throw new EntityNotFoundException("Booking not found with id: " + bookingId);
+        }
+        repository.deleteById(bookingId);
+        return "Booking cancelled successfully";
     }
 }

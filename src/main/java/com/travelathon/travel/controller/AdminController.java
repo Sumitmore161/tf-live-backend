@@ -4,6 +4,7 @@ import com.travelathon.travel.client.TicketmasterClient;
 import com.travelathon.travel.entity.Event;
 import com.travelathon.travel.repository.EventRepository;
 import com.travelathon.travel.service.CricApiSyncService;
+import com.travelathon.travel.service.EventService;
 import com.travelathon.travel.service.EventSyncService;
 import com.travelathon.travel.service.GroqPricingService;
 import com.travelathon.travel.service.OpenF1SyncService;
@@ -23,18 +24,22 @@ public class AdminController {
     private final GroqPricingService groqPricingService;
     private final EventRepository eventRepository;
     private final TicketmasterClient ticketmasterClient;
+    private final EventService eventService;
 
     public AdminController(EventSyncService syncService,
             OpenF1SyncService openF1SyncService,
             CricApiSyncService cricApiSyncService,
              GroqPricingService groqPricingService,
-            EventRepository eventRepository,TicketmasterClient ticketmasterClient) {
+            EventRepository eventRepository,
+            TicketmasterClient ticketmasterClient,
+            EventService eventService) {
         this.syncService = syncService;
         this.openF1SyncService = openF1SyncService;
         this.cricApiSyncService = cricApiSyncService;
         this.groqPricingService = groqPricingService;
         this.eventRepository = eventRepository;
-        this.ticketmasterClient=ticketmasterClient;
+        this.ticketmasterClient = ticketmasterClient;
+        this.eventService = eventService;
     }
     
 
@@ -66,5 +71,20 @@ public class AdminController {
         groqPricingService.estimateAndUpdate(event);
 
         return "Pricing generated successfully";
+    }
+
+    @PostMapping("/update-images")
+    public String updateEventsWithoutImages() {
+        int updated = eventService.updateEventsWithoutImages();
+        return updated + " events updated with images";
+    }
+
+    @PostMapping("/sync/all")
+    public String syncAllSources() throws Exception {
+        int ticketmaster = syncService.syncTicketmasterEvents();
+        int openf1 = openF1SyncService.syncRacingEvents();
+        int cricket = cricApiSyncService.syncCricketMatches();
+        return String.format("Synced: %d Ticketmaster, %d OpenF1, %d Cricket (Total: %d)",
+                ticketmaster, openf1, cricket, ticketmaster + openf1 + cricket);
     }
 }
