@@ -3,6 +3,9 @@ package com.travelathon.travel.controller;
 import com.travelathon.travel.entity.Event;
 import com.travelathon.travel.entity.EventCategory;
 import com.travelathon.travel.service.EventService;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,8 +35,20 @@ public class EventController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
 
             @RequestParam(required = false) BigDecimal minPrice,
-            @RequestParam(required = false) BigDecimal maxPrice) {
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) Integer limit) {
+
+        // Default startDate to today if not provided
+        if (startDate == null) {
+            startDate = LocalDate.now();
+        }
+
+        // Default limit to 100, sort by startDate ascending
+        Sort sort = Sort.by(Sort.Direction.ASC, "startDate");
+        int pageSize = (limit != null && limit > 0) ? limit : 100;
+        Pageable pageable = PageRequest.of(0, pageSize, sort);
+
         return eventService.filterEvents(
-                category, city, country, startDate, endDate, minPrice, maxPrice);
+                category, city, country, startDate, endDate, minPrice, maxPrice, pageable);
     }
 }

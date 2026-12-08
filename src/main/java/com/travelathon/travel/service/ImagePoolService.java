@@ -60,7 +60,7 @@ public class ImagePoolService {
             "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1590483734724-383b6523316d?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1589487391730-58f20eb2c308?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1562077772-3bd90403f7f0?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1593766788306-28561086694e?auto=format&fit=crop&w=800&q=80",
@@ -91,9 +91,9 @@ public class ImagePoolService {
     );
 
     private static final List<String> STANDUP_IMAGES = Arrays.asList(
-            "https://images.unsplash.com/photo-1527224857830-43a7acc8526e?auto=format&fit=crop&w=800&q=80",
+            "https://images.unsplash.com/photo-1512117789060-5de1ecef9eb7?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80",
-            "https://images.unsplash.com/photo-1504704911847-662800483953?auto=format&fit=crop&w=800&q=80",
+            "https://plus.unsplash.com/premium_photo-1705883064233-e56b05f42b07?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
             "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80"
     );

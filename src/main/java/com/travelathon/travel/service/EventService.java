@@ -4,6 +4,7 @@ import com.travelathon.travel.entity.Event;
 import com.travelathon.travel.entity.EventCategory;
 import com.travelathon.travel.repository.EventRepository;
 import com.travelathon.travel.specification.EventSpecification;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,8 @@ public class EventService {
             LocalDate startDate,
             LocalDate endDate,
             BigDecimal minPrice,
-            BigDecimal maxPrice
+            BigDecimal maxPrice,
+            Pageable pageable
     ) {
 
         Specification<Event> spec = Specification.where(null);
@@ -42,7 +44,7 @@ public class EventService {
         spec = spec.and(EventSpecification.priceGreaterThan(minPrice));
         spec = spec.and(EventSpecification.priceLessThan(maxPrice));
 
-        return eventRepository.findAll(spec);
+        return eventRepository.findAll(spec, pageable).getContent();
     }
 
     /**

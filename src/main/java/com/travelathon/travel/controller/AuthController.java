@@ -2,10 +2,13 @@ package com.travelathon.travel.controller;
 
 import com.travelathon.travel.dto.*;
 import com.travelathon.travel.entity.RevokedToken;
+import com.travelathon.travel.exception.WrongPasswordException;
 import com.travelathon.travel.repository.RevokedTokenRepository;
 import com.travelathon.travel.service.AuthService;
 import com.travelathon.travel.util.JwtUtil;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -68,5 +71,10 @@ public class AuthController {
         }
 
         return "Logout successful";
+    }
+
+    @ExceptionHandler(WrongPasswordException.class)
+    public ResponseEntity<String> handleWrongPassword(WrongPasswordException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
     }
 }

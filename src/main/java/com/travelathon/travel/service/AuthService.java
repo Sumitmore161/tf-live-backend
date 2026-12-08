@@ -1,6 +1,7 @@
 package com.travelathon.travel.service;
 
 import com.travelathon.travel.entity.User;
+import com.travelathon.travel.exception.WrongPasswordException;
 import com.travelathon.travel.repository.UserRepository;
 import com.travelathon.travel.util.JwtUtil;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -40,7 +41,7 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         if (!encoder.matches(password, user.getPassword()))
-            throw new RuntimeException("Wrong password");
+            throw new WrongPasswordException("wrong password entered");
 
         return jwtUtil.generateToken(email);
     }
