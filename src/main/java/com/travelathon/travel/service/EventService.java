@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import org.springframework.data.domain.Page;
 
 @Service
 public class EventService {
@@ -23,7 +24,7 @@ public class EventService {
         this.imagePoolService = imagePoolService;
     }
 
-    public List<Event> filterEvents(
+    public Page<Event> filterEvents(
             EventCategory category,
             String city,
             String country,
@@ -44,7 +45,7 @@ public class EventService {
         spec = spec.and(EventSpecification.priceGreaterThan(minPrice));
         spec = spec.and(EventSpecification.priceLessThan(maxPrice));
 
-        return eventRepository.findAll(spec, pageable).getContent();
+        return eventRepository.findAll(spec, pageable);
     }
 
     /**
