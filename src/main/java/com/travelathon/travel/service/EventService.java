@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 
 @Service
@@ -46,6 +48,11 @@ public class EventService {
         spec = spec.and(EventSpecification.priceLessThan(maxPrice));
 
         return eventRepository.findAll(spec, pageable);
+    }
+
+    public Event getEventById(UUID id) {
+        return eventRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Event not found with id: " + id));
     }
 
     /**

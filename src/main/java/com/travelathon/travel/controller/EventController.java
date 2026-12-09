@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/events")
@@ -52,5 +53,10 @@ public class EventController {
 
         return eventService.filterEvents(
                 category, city, country, startDate, endDate, minPrice, maxPrice, pageable);
+    }
+
+    @GetMapping("/{id}")
+    public Event getEventById(@PathVariable UUID id) {
+        return eventService.getEventById(id);
     }
 }
