@@ -2,6 +2,7 @@ package com.travelathon.travel.controller;
 
 import com.travelathon.travel.dto.*;
 import com.travelathon.travel.entity.RevokedToken;
+import com.travelathon.travel.exception.UserNotFoundException;
 import com.travelathon.travel.exception.WrongPasswordException;
 import com.travelathon.travel.repository.RevokedTokenRepository;
 import com.travelathon.travel.service.AuthService;
@@ -76,5 +77,10 @@ public class AuthController {
     @ExceptionHandler(WrongPasswordException.class)
     public ResponseEntity<String> handleWrongPassword(WrongPasswordException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
 }

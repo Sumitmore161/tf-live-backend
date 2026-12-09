@@ -1,6 +1,7 @@
 package com.travelathon.travel.service;
 
 import com.travelathon.travel.entity.User;
+import com.travelathon.travel.exception.UserNotFoundException;
 import com.travelathon.travel.exception.WrongPasswordException;
 import com.travelathon.travel.repository.UserRepository;
 import com.travelathon.travel.util.JwtUtil;
@@ -38,7 +39,7 @@ public class AuthService {
     public String login(String email, String password) {
 
         User user = repo.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
 
         if (!encoder.matches(password, user.getPassword()))
             throw new WrongPasswordException("wrong password entered");
