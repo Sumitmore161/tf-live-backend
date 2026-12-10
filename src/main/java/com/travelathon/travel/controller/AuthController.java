@@ -1,9 +1,10 @@
 package com.travelathon.travel.controller;
 
-import com.travelathon.travel.dto.*;
+import com.travelathon.travel.dto.ApiResponse;
+import com.travelathon.travel.dto.AuthResponse;
+import com.travelathon.travel.dto.SignupRequest;
+import com.travelathon.travel.dto.AuthRequest;
 import com.travelathon.travel.entity.RevokedToken;
-import com.travelathon.travel.exception.UserNotFoundException;
-import com.travelathon.travel.exception.WrongPasswordException;
 import com.travelathon.travel.repository.RevokedTokenRepository;
 import com.travelathon.travel.service.AuthService;
 import com.travelathon.travel.util.JwtUtil;
@@ -35,22 +36,24 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public String signup(@RequestBody SignupRequest req) {
+    public ResponseEntity<ApiResponse<Void>> signup(@RequestBody SignupRequest req) {
 
         service.signup(req.name, req.email, req.password);
-        return "Signup successful";
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Registration successful", null));
     }
 
     @PostMapping("/login")
-    public AuthResponse login(@RequestBody AuthRequest req) {
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@RequestBody AuthRequest req) {
 
         String token = service.login(req.email, req.password);
-        return new AuthResponse(token);
+        return ResponseEntity.ok()
+                .body(ApiResponse.success("Login successful", new AuthResponse(token)));
     }
 
     @PostMapping("/logout")
-    public String logout(HttpServletRequest request,
-                         @AuthenticationPrincipal String email) {
+    public ResponseEntity<ApiResponse<Void>> logout(HttpServletRequest request,
+                                                    @AuthenticationPrincipal String email) {
 
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
@@ -58,7 +61,8 @@ public class AuthController {
             String jti = jwtUtil.extractId(token);
             Date expiration = jwtUtil.extractExpiration(token);
 
-            RevokedToken revokedToken = new RevokedToken();
+            RevokedToken revokedToken =
+                    new RevokedToken();
             revokedToken.setJti(jti);
             revokedToken.setEmail(email);
             revokedToken.setRevokedAt(LocalDateTime.now());
@@ -71,16 +75,7 @@ public class AuthController {
             revokedTokenRepository.save(revokedToken);
         }
 
-        return "Logout successful";
-    }
-
-    @ExceptionHandler(WrongPasswordException.class)
-    public ResponseEntity<String> handleWrongPassword(WrongPasswordException ex) {
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(ex.getMessage());
-    }
-
-    @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+        return ResponseEntity.ok()
+                .body(ApiResponse.success("Logout successful", null));
     }
 }
